@@ -18,7 +18,7 @@
   ·
   <a href="https://flood.noahwaseaten.com">flood.noahwaseaten.com</a>
   ·
-  <a href="https://github.com/noahwaseaten/ogneshtit/actions/workflows/ci.yml"><img src="https://github.com/noahwaseaten/ogneshtit/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/noahwaseaten/shield/actions/workflows/ci.yml"><img src="https://github.com/noahwaseaten/shield/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   ·
   <a href="LICENSE">MIT</a>
 </p>
@@ -80,6 +80,14 @@
 
 ---
 
+## Кой го прави
+
+Камен ([@noahwaseaten](https://github.com/noahwaseaten)) от София. Всичко останало, което правя, е на
+[noahwaseaten.com](https://noahwaseaten.com), а историята как се появи Щит е [там](https://noahwaseaten.com/projects/ogneshtit).
+
+Грешки и идеи: отворете issue тук, пишете на [contact@noahwaseaten.com](mailto:contact@noahwaseaten.com) или ме
+намерете в Discord като `noahwaseaten`.
+
 ## English
 
 Щит ("Shield") is a family of free web apps about dangers in Bulgaria, built for a school project.
@@ -127,5 +135,12 @@ Deployed on Vercel; every push to `main` goes to production.
 ### Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
+
+### Made by
+
+Noah ([@noahwaseaten](https://github.com/noahwaseaten)), in Sofia. Everything else I make is on
+[noahwaseaten.com](https://noahwaseaten.com), including [how Shield came together](https://noahwaseaten.com/projects/ogneshtit).
+Bugs and ideas: open an issue here, write to [contact@noahwaseaten.com](mailto:contact@noahwaseaten.com), or find me
+on Discord as `noahwaseaten`.
 
 Щит is not an official source. In an emergency, call 112.

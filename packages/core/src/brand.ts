@@ -72,7 +72,7 @@ export const TOOLS: AppId[] = ["air", "flood", "fire"];
 /** Every app, in the order the family is listed. */
 export const ALL_APPS: AppId[] = ["air", "flood", "fire", "hub"];
 
-export const REPO = "https://github.com/noahwaseaten/ogneshtit";
+export const REPO = "https://github.com/noahwaseaten/shield";
 
 /** Sent with server requests to public sources, so they know who is asking. */
 export const userAgent = (app: AppId) => `Shtit-${app}/2.0 (+${REPO})`;

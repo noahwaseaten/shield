@@ -2,7 +2,7 @@
 
 # Щит (ВъздухоЩит, ВодоЩит, ОгнеЩит and the hub): notes for agents
 
-Public repo `noahwaseaten/ogneshtit`, a monorepo with four Next.js apps for ordinary people in Bulgaria (team MunchCode):
+Public repo `noahwaseaten/shield` (renamed from `ogneshtit`; GitHub redirects the old address), a monorepo with four Next.js apps for ordinary people in Bulgaria (team MunchCode):
 
 | App | Folder | Vercel project | Address |
 | --- | --- | --- | --- |
@@ -200,6 +200,7 @@ apps/fire/      ОгнеЩит: src/app/[lang]/ (/, /karta, /pozhari, /pomogni, 
 apps/flood/     ВодоЩит: src/app/[lang]/ (/, /karta, /reki, /pomogni, /pomogni/signal, /nastroiki, /s), src/lib, scripts
 apps/air/       ВъздухоЩит: src/app/[lang]/ (/, /karta, /gradove, /pomogni, /nastroiki, /s), src/lib, scripts
 apps/hub/       Щит: one page (src/components/Hub.tsx), no API, no service worker
+cron/           the shield-cron Cloudflare Worker that calls /api/cron/* every 30 minutes
 packages/core/  shared code (src/ui, src/i18n, src/data, src/styles), oblast generators in scripts/, fonts in assets/
 apps/*/public/sw.js   offline service worker per app (bump VERSION when its shell list changes)
 ```
@@ -215,8 +216,10 @@ routes when the sandbox cannot reach the real sources.
 - Subscriptions are private JSON blobs in Vercel Blob (`subs/<hash>.json`, `src/lib/alerts.ts`), with the person's
   place (rounded to about 1 km) and preferences: danger threshold, fire radius (0/10/25/50 km), НИМХ orange/red.
 - `/api/cron/alerts` sends at most one danger alert per place per day, only fires not reported before, and each
-  warning once; nothing between 22:00 and 07:00 Sofia time. It runs every 30 minutes from
-  `.github/workflows/alerts.yml` (one repo secret `CRON_SECRET`, the same value as `CRON_SECRET` in all three Vercel
-  projects; a missing or wrong secret shows as a warning, never a failed run) and daily from Vercel Cron.
+  warning once; nothing between 22:00 and 07:00 Sofia time. It runs every 30 minutes from the `shield-cron`
+  Cloudflare Worker (`cron/`, free plan; Worker secret `CRON_SECRET`), with `.github/workflows/alerts.yml` as a
+  backup and daily Vercel Cron. GitHub's free scheduler ran the workflow only 1 to 5 times a day, so it can't be the
+  main schedule. Every copy of the secret (Worker, repo secret, all three Vercel projects) must be the same value; a
+  missing or wrong one shows as a warning, never a failed run.
 - `/api/push/test` sends a test notification to an existing subscription (once a minute at most).
 - Env: `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET`, `BLOB_READ_WRITE_TOKEN` (all in Vercel).
