@@ -1,7 +1,7 @@
 # Security
 
 Please do not open a public issue for security problems. Report them privately through
-[GitHub's private vulnerability reporting](https://github.com/noahwaseaten/ogneshtit/security/advisories/new).
+[GitHub's private vulnerability reporting](https://github.com/noahwaseaten/shield/security/advisories/new).
 
 The Щит apps (ОгнеЩит, ВодоЩит and the hub) have no accounts and store no personal data on the server beyond
 anonymous push subscriptions (the browser's push endpoint and a place rounded to about 1 km). The API routes only

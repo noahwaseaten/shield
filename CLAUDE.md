@@ -2,7 +2,7 @@
 
 # Щит (ВъздухоЩит, ВодоЩит, ОгнеЩит and the hub): notes for agents
 
-Public repo `noahwaseaten/ogneshtit`, a monorepo with four Next.js apps for ordinary people in Bulgaria (team MunchCode):
+Public repo `noahwaseaten/shield` (renamed from `ogneshtit`; GitHub redirects the old address), a monorepo with four Next.js apps for ordinary people in Bulgaria (team MunchCode):
 
 | App | Folder | Vercel project | Address |
 | --- | --- | --- | --- |
