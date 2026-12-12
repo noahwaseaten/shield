@@ -97,7 +97,7 @@ export function SettingsView() {
 
       <SettingsGroup title={t("За приложението", "About")}>
         <SettingsRow
-          title={t("Направено от Камен", "Made by Noah")}
+          title={t("Направено от MunchCode", "Made by MunchCode")}
           subtitle={t("Част от Щит: въздух, вода и огън", "Part of Shield: air, water and fire")}
           href="https://noahwaseaten.com/"
           external
