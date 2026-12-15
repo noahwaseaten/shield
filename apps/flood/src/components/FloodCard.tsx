@@ -6,6 +6,7 @@ import type { Loc } from "@shtit/core/client";
 import { oblastAt } from "@shtit/core/oblast";
 import { OBLASTS } from "@shtit/core/data/oblasts";
 import { useI18n } from "@shtit/core/i18n/client";
+import { StatusHint } from "@shtit/core/ui/StatusHint";
 import { placeName } from "@shtit/core/i18n/names";
 import { APP_NAME } from "@/brand";
 import { GAUGES } from "@/data/gauges";
@@ -201,6 +202,7 @@ function Failed({ text, onRetry }: { text: string | null; onRetry: () => void })
         <RotateCw size={18} strokeWidth={2} aria-hidden />
         {t("Опитай пак", "Try again")}
       </button>
+      <StatusHint />
     </div>
   );
 }

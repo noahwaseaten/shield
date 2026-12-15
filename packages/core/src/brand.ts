@@ -84,3 +84,6 @@ export const userAgent = (app: AppId) => `Shtit-${app}/2.0 (+${REPO})`;
 export function seasonOrder(month: number): AppId[] {
   return month >= 4 && month <= 9 ? ["fire", "flood", "air"] : ["air", "flood", "fire"];
 }
+
+/** The status page for all four apps. Error messages link here so people can see if there is a known problem. */
+export const STATUS_URL = "https://status.noahwaseaten.com/s/shield";

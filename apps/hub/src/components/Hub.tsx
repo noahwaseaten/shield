@@ -9,6 +9,7 @@ import { BRANDS, REPO, TOOLS, seasonOrder, type AppId } from "@shtit/core/brand"
 import { Emblem, EmblemTile } from "@shtit/core/emblem";
 import type { AppSummary } from "@shtit/core/summary";
 import { LocationPicker } from "@shtit/core/ui/LocationPicker";
+import { StatusHint } from "@shtit/core/ui/StatusHint";
 import { GithubIcon, Segmented } from "@shtit/core/ui/Settings";
 import { familyHref } from "@shtit/core/ui/Shell";
 
@@ -181,9 +182,12 @@ function AppCard({ app, lat, lon }: { app: AppId; lat: number; lon: number }) {
         ) : s.loading ? (
           <div className="skeleton h-[88px] rounded-xl" aria-label={t("Зареждаме", "Loading")} />
         ) : (
-          <p className="text-[15px] leading-snug text-muted">
-            {t("Не успяхме да вземем днешната оценка. Отворете приложението за пълната картина.", "We couldn't get today's rating. Open the app for the full picture.")}
-          </p>
+          <>
+            <p className="text-[15px] leading-snug text-muted">
+              {t("Не успяхме да вземем днешната оценка. Отворете приложението за пълната картина.", "We couldn't get today's rating. Open the app for the full picture.")}
+            </p>
+            <StatusHint className="pt-2" />
+          </>
         )}
       </div>
 
