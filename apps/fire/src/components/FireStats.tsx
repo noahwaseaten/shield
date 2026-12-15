@@ -11,6 +11,7 @@ import type { Lang } from "@shtit/core/i18n/lang";
 import type { FireHistory, FireStats as Stats, Share } from "@/lib/iag";
 import { BulgariaMap } from "@shtit/core/ui/BulgariaMap";
 import { Sheet } from "@shtit/core/ui/Sheet";
+import { StatusHint } from "@shtit/core/ui/StatusHint";
 
 // Burnt area classes in decares (1 дка = 1000 m²). Fixed, so years can be compared by colour.
 const BINS = [
@@ -126,6 +127,7 @@ export function FireStats() {
             <RotateCw size={18} strokeWidth={2} aria-hidden />
             {t("Опитай пак", "Try again")}
           </button>
+          <StatusHint />
         </div>
       )}
 

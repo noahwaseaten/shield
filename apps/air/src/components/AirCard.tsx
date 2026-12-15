@@ -9,6 +9,7 @@ import { ChevronDown, RotateCw, Radio, Satellite, ShieldAlert } from "lucide-rea
 import type { Loc } from "@shtit/core/client";
 import { STORE } from "@shtit/core/client";
 import { useI18n } from "@shtit/core/i18n/client";
+import { StatusHint } from "@shtit/core/ui/StatusHint";
 import { placeName } from "@shtit/core/i18n/names";
 import { Segmented } from "@shtit/core/ui/Settings";
 import { BANDS, airHeadline, bandByKey, bandText, leadOf, type PlaceResponse } from "@/lib/air-types";
@@ -60,6 +61,7 @@ export function AirCard({ data, loading, error, offline, onRetry, loc }: { data:
           <RotateCw size={18} strokeWidth={2} aria-hidden />
           {t("Опитай пак", "Try again")}
         </button>
+        <StatusHint />
       </div>
     );
   }

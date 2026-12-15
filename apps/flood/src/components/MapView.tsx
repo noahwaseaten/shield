@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { RotateCw } from "lucide-react";
 import { useJson, useLocation } from "@shtit/core/client";
+import { StatusHint } from "@shtit/core/ui/StatusHint";
 import { OBLASTS } from "@shtit/core/data/oblasts";
 import { useI18n } from "@shtit/core/i18n/client";
 import { oblastShort } from "@shtit/core/i18n/names";
@@ -82,10 +83,13 @@ export function MapView() {
           </div>
           <Legend layer={layer} />
           {all.error && !all.data && (
-            <button onClick={all.retry} className="pressable inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-accent px-4 text-[15px] font-semibold text-accent-content">
-              <RotateCw size={18} strokeWidth={2} aria-hidden />
-              {t("Опитай пак", "Try again")}
-            </button>
+            <div className="flex flex-col items-start">
+              <button onClick={all.retry} className="pressable inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 text-[15px] font-semibold text-accent-content">
+                <RotateCw size={18} strokeWidth={2} aria-hidden />
+                {t("Опитай пак", "Try again")}
+              </button>
+              <StatusHint />
+            </div>
           )}
         </div>
 

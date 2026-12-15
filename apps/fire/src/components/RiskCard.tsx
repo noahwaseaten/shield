@@ -8,6 +8,7 @@ import type { RiskResponse } from "@/lib/risk";
 import { oblastAt } from "@shtit/core/oblast";
 import { OBLASTS } from "@shtit/core/data/oblasts";
 import { useI18n } from "@shtit/core/i18n/client";
+import { StatusHint } from "@shtit/core/ui/StatusHint";
 import { APP_NAME } from "@/brand";
 import { placeName } from "@shtit/core/i18n/names";
 
@@ -41,6 +42,7 @@ export function RiskCard({
           <RotateCw size={18} strokeWidth={2} aria-hidden />
           {t("Опитай пак", "Try again")}
         </button>
+        <StatusHint />
       </div>
     );
   }

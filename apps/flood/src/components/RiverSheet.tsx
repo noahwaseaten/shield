@@ -4,6 +4,7 @@ import { RotateCw, TrendingUp } from "lucide-react";
 import { Sheet } from "@shtit/core/ui/Sheet";
 import { useJson } from "@shtit/core/client";
 import { useI18n } from "@shtit/core/i18n/client";
+import { StatusHint } from "@shtit/core/ui/StatusHint";
 import { GAUGES } from "@/data/gauges";
 import { BASINS, LEVELS, levelByKey, levelText, type RiverForecast } from "@/lib/flood-types";
 import { Hydrograph } from "./Hydrograph";
@@ -41,6 +42,7 @@ function RiverDetails({ id }: { id: string }) {
           <RotateCw size={18} strokeWidth={2} aria-hidden />
           {t("Опитай пак", "Try again")}
         </button>
+        <StatusHint className="" />
       </div>
     );
 
