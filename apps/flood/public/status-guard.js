@@ -337,7 +337,10 @@
 
     if (ds.sw && "serviceWorker" in navigator) {
       var q = new URLSearchParams({ name: cfg.name, slug: cfg.slug, lang: cfg.lang, accent: cfg.accent || "" });
-      root.addEventListener("load", function () { navigator.serviceWorker.register(ds.sw + "?" + q, { scope: "/" }).catch(function () {}); }, { once: true });
+      var reg = function () { navigator.serviceWorker.register(ds.sw + "?" + q, { scope: "/" }).catch(function () {}); };
+      // After the page has loaded, so it does not compete with it. An async tag can run after that already happened.
+      if (d.readyState === "complete") reg();
+      else root.addEventListener("load", reg, { once: true });
     }
 
     if (!ds.root) return;
