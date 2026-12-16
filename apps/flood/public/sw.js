@@ -1,6 +1,10 @@
 // ВодоЩит offline support: the app shell and the "Помогни" screen (with 112) must open with no signal.
 // Bump VERSION when the list below changes.
 // Pages and API data: network first, cached copy if offline. Static assets: cache first.
+// When a page load fails and nothing is saved for it, say whether it is the connection or the site and link
+// the status page (status-guard.js, a copy of noahs-uppies edge/guard/status-guard.js).
+importScripts("/status-guard.js");
+const GUARD = { name: { bg: "ВодоЩит", en: "Flood Shield" }, slug: "shield", lang: "auto", accent: "#1c4a75" };
 const VERSION = "v1";
 const SHELL = ["/", "/karta", "/reki", "/pomogni", "/pomogni/signal", "/nastroiki", "/manifest.webmanifest", "/app-icon/192"];
 
@@ -27,6 +31,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // other sites (geocoding) go straight to the network
+  if (url.searchParams.has("status-guard")) return; // the status guard checking the site: never cached
 
   if (url.pathname.startsWith("/_next/static/")) {
     e.respondWith(
@@ -39,6 +44,23 @@ self.addEventListener("fetch", (e) => {
             return res;
           }),
       ),
+    );
+    return;
+  }
+
+  // Page loads: the network, kept for offline; with no signal the saved page or "Помогни". When the host fails
+  // (down, or over a hosting limit) the saved page, and with none the status notice.
+  if (req.mode === "navigate") {
+    e.respondWith(
+      self.StatusGuard.navigate(e, GUARD, (r, why) =>
+        caches.match(r).then((hit) => hit || (why === "offline" ? caches.match("/pomogni") : undefined)),
+      ).then((res) => {
+        if (res.ok && !res.headers.has("x-status-guard")) {
+          const copy = res.clone();
+          caches.open(VERSION).then((c) => c.put(req, copy));
+        }
+        return res;
+      }),
     );
     return;
   }

@@ -51,6 +51,17 @@ export function AppDocument({ app, lang, children, offline = true }: { app: AppI
     <html lang={lang} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* When a page cannot load: says whether it is the connection or the site, and links the status page.
+            Apps with offline support use it from their own service worker; the hub registers a small one. */}
+        <script
+          async
+          src="/status-guard.js"
+          data-name={BRANDS[app].name[lang]}
+          data-slug="shield"
+          data-lang={lang}
+          data-accent={BRANDS[app].color}
+          {...(offline ? {} : { "data-sw": "/status-sw.js" })}
+        />
       </head>
       <body>
         <BrandProvider app={app}>
