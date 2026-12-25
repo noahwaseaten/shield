@@ -18,7 +18,7 @@
     "@shtit/core": "*",
     "@vercel/analytics": "^2.0.1",
     "lucide-react": "1.62.0",
-    "next": "16.4.3",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "vaul": "1.1.2"
