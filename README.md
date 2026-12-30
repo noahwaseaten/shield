@@ -29,7 +29,7 @@
 
 | | Адрес | Какво прави |
 | --- | --- | --- |
-| **Щит** | [shield.noahwaseaten.com](https://shield.noahwaseaten.com) | Начална страница: днешната оценка на двете приложения за вашето място, като първо е това, чийто сезон е сега. |
+| **Щит** | [shield.noahwaseaten.com](https://shield.noahwaseaten.com) | Начална страница: днешната оценка на трите приложения за вашето място, като първо е това, чийто сезон е сега. |
 | **ВъздухоЩит** | [air.noahwaseaten.com](https://air.noahwaseaten.com) | Въздухът сега за всяко място (граждански датчици наоколо или прогнозата на CAMS), нивата и съветите на Европейския индекс за качество на въздуха за всички или за деца, възрастни и хора с астма, кога въздухът е най-чист и най-мръсен до 48 часа, карта на датчиците, градовете от най-мръсния до най-чистия и какво да направите. |
 | **ОгнеЩит** | [fire.noahwaseaten.com](https://fire.noahwaseaten.com) | Опасност от горски пожар по канадския индекс FWI (шестте нива на EFFIS), огън от спътниците на NASA, пожарите по области от 2007 г. (ИАГ), проверка на камиони с дървесина и сигнали за незаконна сеч. |
 | **ВодоЩит** | [flood.noahwaseaten.com](https://flood.noahwaseaten.com) | Опасност от наводнение днес и до 15 дни за всяко място по прогнозата на GloFAS, дъжд, сняг и топене, предупреждения на НИМХ, измерените нива на Дунав, какво да правите преди, по време и след наводнение и сигнали до басейновите дирекции. |
@@ -69,14 +69,14 @@
 | Нива и съвети за здравето | [Европейски индекс за качество на въздуха](https://airindex.eea.europa.eu/AQI/index.html) (EEA) | ВъздухоЩит |
 | Прогноза и история на реките | [GloFAS v4](https://global-flood.emergency.copernicus.eu) (Copernicus) чрез [Open-Meteo Flood API](https://open-meteo.com/en/docs/flood-api) | ВодоЩит |
 | Измерени нива на Дунав и прогноза | [ИА „Проучване и поддържане на река Дунав“](https://www.appd-bg.org/hidrology) | ВодоЩит |
-| Време, дъжд, сняг, въздух, търсене на места | [Open-Meteo](https://open-meteo.com) | и двете |
-| Предупреждения за времето | НИМХ чрез [MeteoAlarm](https://meteoalarm.org) | и двете |
+| Време, дъжд, сняг, въздух, търсене на места | [Open-Meteo](https://open-meteo.com) | и трите |
+| Предупреждения за времето | НИМХ чрез [MeteoAlarm](https://meteoalarm.org) | ВодоЩит, ОгнеЩит |
 | Какво да правим при наводнение | [ГДПБЗН, МВР](https://mvr.bg/gdpbzn/info-center/pravila-povedenie/pri-navodnenia) | ВодоЩит |
 | Басейнови дирекции | сайтовете на [Дунавски](https://www.bd-dunav.bg), [Черноморски](https://www.bsbd.bg), [Източнобеломорски](https://earbd.bg) и [Западнобеломорски](https://wabd.bg) район | ВодоЩит |
 | Огнища от спътник | [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov), VIIRS и MODIS | ОгнеЩит |
 | Пожари по области, превозни билети, РДГ | [Изпълнителна агенция по горите](https://www.iag.bg) | ОгнеЩит |
 | Скала за пожарна опасност | [EFFIS](https://forest-fire.emergency.copernicus.eu) | ОгнеЩит |
-| Граници, реки на картата | [Natural Earth](https://www.naturalearthdata.com) | и двете |
+| Граници, реки на картата | [Natural Earth](https://www.naturalearthdata.com) | и трите |
 
 ---
 
@@ -97,7 +97,7 @@ European Air Quality Index with its health advice, plus the cleanest hours to go
 hotspots, official fire statistics, timber truck checks and illegal logging reports. **Flood Shield** (ВодоЩит) rates
 flood danger from the GloFAS ensemble against each river's own 2-, 5- and 20-year flows, adds rain, snow and melt,
 official warnings and measured Danube levels, explains what to do in a flood and prepares reports to the river basin
-directorates. **The hub** shows both for one place. Nothing personal is stored on the server.
+directorates. **The hub** shows all three for one place. Nothing personal is stored on the server.
 
 ### Repository
 
